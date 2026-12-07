@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prato | Sabor &amp; Cia</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header class="topo">
+    <h1>Sabor &amp; Cia</h1>
+    <span>Gerenciamento do cardápio</span>
+</header>
+
+<main class="conteudo">
+    <h2>Novo prato</h2>
+
+    <form class="formulario" th:object="${prato}" method="post" th:action="@{/pratos}">
+
+        <label for="nome">Nome *</label>
+        <input type="text" id="nome" th:field="*{nome}" maxlength="80">
+        <span class="erro" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Erro</span>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" th:field="*{descricao}" rows="3" maxlength="255"></textarea>
+        <span class="erro" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}">Erro</span>
+
+        <label for="preco">Preço (R$) *</label>
+        <input type="number" id="preco" th:field="*{preco}" step="0.01" min="0">
+        <span class="erro" th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}">Erro</span>
+
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" th:field="*{categoria}">
+            <option value="">Selecione...</option>
+            <option th:each="c : ${categorias}" th:value="${c}" th:text="${c.descricao}">Categoria</option>
+        </select>
+        <span class="erro" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}">Erro</span>
+
+        <label class="checkbox">
+            <input type="checkbox" th:field="*{disponivel}"> Disponível para pedidos
+        </label>
+
+        <div class="botoes">
+            <button type="submit" class="botao">Salvar</button>
+            <a class="botao secundario" th:href="@{/pratos}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
