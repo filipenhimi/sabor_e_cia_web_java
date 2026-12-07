@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cardápio | Sabor &amp; Cia</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header class="topo">
+    <h1>Sabor &amp; Cia</h1>
+    <span>Gerenciamento do cardápio</span>
+</header>
+
+<main class="conteudo">
+    <div class="titulo-pagina">
+        <h2>Pratos cadastrados</h2>
+        <a class="botao" th:href="@{/pratos/novo}">+ Novo prato</a>
+    </div>
+
+    <p class="alerta-sucesso" th:if="${mensagem}" th:text="${mensagem}">Mensagem</p>
+
+    <p class="vazio" th:if="${#lists.isEmpty(pratos)}">
+        Nenhum prato cadastrado ainda. Clique em "Novo prato" para começar.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(pratos)}">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th class="direita">Preço</th>
+            <th>Situação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="prato : ${pratos}">
+            <td>
+                <strong th:text="${prato.nome}">Nome</strong>
+                <div class="descricao" th:text="${prato.descricao}">Descrição</div>
+            </td>
+            <td th:text="${prato.categoria.descricao}">Categoria</td>
+            <td class="direita"
+                th:text="'R$ ' + ${#numbers.formatDecimal(prato.preco, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+            <td>
+                <span th:if="${prato.disponivel}" class="etiqueta disponivel">Disponível</span>
+                <span th:unless="${prato.disponivel}" class="etiqueta esgotado">Esgotado</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
