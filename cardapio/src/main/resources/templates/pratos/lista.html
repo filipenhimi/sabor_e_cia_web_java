@@ -76,6 +76,14 @@
                 >
                   <button type="submit" class="botao perigo">Excluir</button>
                 </form>
+
+                <!-- >>> INÍCIO: CÓDIGO DO DESENVOLVEDOR NOVO -->
+                <form th:action="@{/pratos/{id}/desconto(id=${prato.id})}" method="post"
+                      style="margin-top: 8px; display: flex; gap: 6px; align-items: center;">
+                    <input type="number" name="percentual" value="10" style="width: 70px; padding: 6px;"> %
+                    <button type="submit" class="botao">Aplicar desconto</button>
+                </form>
+                <!-- <<< FIM -->
               </div>
             </td>
           </tr>

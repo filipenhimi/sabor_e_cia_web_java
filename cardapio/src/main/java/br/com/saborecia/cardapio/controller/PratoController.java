@@ -1,5 +1,7 @@
 package br.com.saborecia.cardapio.controller;
 
+import java.math.BigDecimal;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -8,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.com.saborecia.cardapio.model.Categoria;
@@ -15,6 +18,7 @@ import br.com.saborecia.cardapio.model.Prato;
 import br.com.saborecia.cardapio.service.PratoService;
 import br.com.saborecia.cardapio.service.RegraNegocioException;
 import jakarta.validation.Valid;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * CONTROLLER - Recebe as requisições do navegador, aciona a camada de
@@ -29,8 +33,13 @@ public class PratoController {
 
     private final PratoService service;
 
-    public PratoController(PratoService service) {
+    // >>> INÍCIO: CÓDIGO DO DESENVOLVEDOR NOVO
+    private final JdbcTemplate jdbcTemplate;
+    // <<< FIM
+
+    public PratoController(PratoService service, JdbcTemplate jdbcTemplate) {
         this.service = service;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     // READ - lista todos os pratos
@@ -50,7 +59,7 @@ public class PratoController {
     // CREATE (2/2) - recebe os dados do formulário e cadastra
     @PostMapping
     public String salvar(@Valid @ModelAttribute("prato") Prato prato, BindingResult result,
-                         Model model, RedirectAttributes redirect) {
+            Model model, RedirectAttributes redirect) {
         if (result.hasErrors()) {
             return exibirFormulario(model);
         }
@@ -71,16 +80,10 @@ public class PratoController {
         return exibirFormulario(model);
     }
 
-
-    private String exibirFormulario(Model model) {
-        model.addAttribute("categorias", Categoria.values());
-        return VIEW_FORMULARIO;
-    }
-
     // UPDATE (2/2) - recebe os dados alterados e atualiza
     @PostMapping("/{id}")
     public String atualizar(@PathVariable Long id, @Valid @ModelAttribute("prato") Prato prato,
-                            BindingResult result, Model model, RedirectAttributes redirect) {
+            BindingResult result, Model model, RedirectAttributes redirect) {
         prato.setId(id);
         if (result.hasErrors()) {
             return exibirFormulario(model);
@@ -101,5 +104,29 @@ public class PratoController {
         service.excluir(id);
         redirect.addFlashAttribute("mensagem", "Prato excluído com sucesso.");
         return "redirect:/pratos";
+    }
+
+    // >>> INÍCIO: CÓDIGO DO DESENVOLVEDOR NOVO
+    // Aplica um "desconto" direto pelo Controller, sem passar pelo Service nem pelo
+    // Repository
+    @PostMapping("/{id}/desconto")
+    public String aplicarDesconto(@PathVariable Long id, @RequestParam int percentual,
+            RedirectAttributes redirect) {
+        BigDecimal preco = jdbcTemplate.queryForObject(
+                "SELECT preco FROM pratos WHERE id = " + id, BigDecimal.class);
+
+        BigDecimal novoPreco = preco.subtract(
+                preco.multiply(BigDecimal.valueOf(percentual)).divide(BigDecimal.valueOf(100)));
+
+        jdbcTemplate.update("UPDATE pratos SET preco = " + novoPreco + " WHERE id = " + id);
+
+        redirect.addFlashAttribute("mensagem", "Desconto de " + percentual + "% aplicado.");
+        return "redirect:/pratos";
+    }
+    // <<< FIM
+
+    private String exibirFormulario(Model model) {
+        model.addAttribute("categorias", Categoria.values());
+        return VIEW_FORMULARIO;
     }
 }
