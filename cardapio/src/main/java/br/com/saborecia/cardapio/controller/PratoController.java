@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -63,8 +64,42 @@ public class PratoController {
         return "redirect:/pratos";
     }
 
+    // UPDATE (1/2) - exibe o formulário preenchido
+    @GetMapping("/{id}/editar")
+    public String editar(@PathVariable Long id, Model model) {
+        model.addAttribute("prato", service.buscarPorId(id));
+        return exibirFormulario(model);
+    }
+
+
     private String exibirFormulario(Model model) {
         model.addAttribute("categorias", Categoria.values());
         return VIEW_FORMULARIO;
+    }
+
+    // UPDATE (2/2) - recebe os dados alterados e atualiza
+    @PostMapping("/{id}")
+    public String atualizar(@PathVariable Long id, @Valid @ModelAttribute("prato") Prato prato,
+                            BindingResult result, Model model, RedirectAttributes redirect) {
+        prato.setId(id);
+        if (result.hasErrors()) {
+            return exibirFormulario(model);
+        }
+        try {
+            service.atualizar(id, prato);
+        } catch (RegraNegocioException e) {
+            result.rejectValue(e.getCampo(), "regra.negocio", e.getMessage());
+            return exibirFormulario(model);
+        }
+        redirect.addFlashAttribute("mensagem", "Prato atualizado com sucesso.");
+        return "redirect:/pratos";
+    }
+
+    // DELETE - exclui o prato
+    @PostMapping("/{id}/excluir")
+    public String excluir(@PathVariable Long id, RedirectAttributes redirect) {
+        service.excluir(id);
+        redirect.addFlashAttribute("mensagem", "Prato excluído com sucesso.");
+        return "redirect:/pratos";
     }
 }
