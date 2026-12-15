@@ -25,3 +25,7 @@ th { background: #1e3a5f; color: #fff; }
 .formulario .checkbox { font-weight: normal; display: flex; gap: 8px; align-items: center; }
 .erro { color: #b91c1c; font-size: 13px; }
 .botoes { display: flex; gap: 8px; margin-top: 16px; }
+/* Acrescente estas linhas no FIM do arquivo estilo.css */
+.preco-antigo { color: #6b7280; margin-right: 6px; }
+.preco-promocional { color: #15803d; }
+.etiqueta.promocao { background: #fef3c7; color: #92400e; }

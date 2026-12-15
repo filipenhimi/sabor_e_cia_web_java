@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Promoção | Sabor &amp; Cia</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header class="topo">
+    <h1>Sabor &amp; Cia</h1>
+    <span>Promoção do dia</span>
+</header>
+
+<main class="conteudo">
+    <h2>Nova promoção</h2>
+
+    <form class="formulario" th:object="${promocao}" method="post" th:action="@{/promocoes}">
+
+        <label for="prato">Prato *</label>
+        <select id="prato" th:field="*{prato.id}">
+            <option value="">Selecione...</option>
+            <option th:each="p : ${pratos}" th:value="${p.id}"
+                    th:text="${p.disponivel} ? ${p.nome} : (${p.nome} + ' (esgotado)')">Prato</option>
+        </select>
+        <span class="erro" th:if="${#fields.hasErrors('prato')}" th:errors="*{prato}">Erro</span>
+
+        <!-- Sem max="30" de propósito: a regra do desconto máximo fica no Service, não na página. -->
+        <label for="percentual">Desconto (%) *</label>
+        <input type="number" id="percentual" th:field="*{percentual}" step="1" min="0">
+        <span class="erro" th:if="${#fields.hasErrors('percentual')}" th:errors="*{percentual}">Erro</span>
+
+        <label for="dataInicio">Início *</label>
+        <input type="date" id="dataInicio" th:field="*{dataInicio}">
+        <span class="erro" th:if="${#fields.hasErrors('dataInicio')}" th:errors="*{dataInicio}">Erro</span>
+
+        <label for="dataFim">Término *</label>
+        <input type="date" id="dataFim" th:field="*{dataFim}">
+        <span class="erro" th:if="${#fields.hasErrors('dataFim')}" th:errors="*{dataFim}">Erro</span>
+
+        <div class="botoes">
+            <button type="submit" class="botao">Salvar</button>
+            <a class="botao secundario" th:href="@{/promocoes}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

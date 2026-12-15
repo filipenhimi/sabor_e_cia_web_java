@@ -16,6 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import br.com.saborecia.cardapio.model.Categoria;
 import br.com.saborecia.cardapio.model.Prato;
 import br.com.saborecia.cardapio.service.PratoService;
+import br.com.saborecia.cardapio.service.PromocaoService;
 import br.com.saborecia.cardapio.service.RegraNegocioException;
 import jakarta.validation.Valid;
 
@@ -31,15 +32,18 @@ public class PratoController {
     private static final String VIEW_FORMULARIO = "pratos/formulario";
 
     private final PratoService service;
+    private final PromocaoService promocaoService;
 
-    public PratoController(PratoService service) {
+   public PratoController(PratoService service, PromocaoService promocaoService) {
         this.service = service;
+        this.promocaoService = promocaoService;
     }
 
     // READ - lista todos os pratos
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("pratos", service.listarTodos());
+        model.addAttribute("promocoes", promocaoService.promocoesVigentes());
         return VIEW_LISTA;
     }
 

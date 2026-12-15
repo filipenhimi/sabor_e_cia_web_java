@@ -15,7 +15,10 @@
     <main class="conteudo">
       <div class="titulo-pagina">
         <h2>Pratos cadastrados</h2>
-        <a class="botao" th:href="@{/pratos/novo}">+ Novo prato</a>
+        <div class="acoes">
+          <a class="botao secundario" th:href="@{/promocoes}">Promoções</a>
+          <a class="botao" th:href="@{/pratos/novo}">+ Novo prato</a>
+        </div>
       </div>
 
       <p class="alerta-sucesso" th:if="${mensagem}" th:text="${mensagem}">
@@ -37,7 +40,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr th:each="prato : ${pratos}">
+          <tr th:each="prato : ${pratos}" th:with="promo=${promocoes[prato.id]}">
             <td>
               <strong th:text="${prato.nome}">Nome</strong>
               <div class="descricao" th:text="${prato.descricao}">
@@ -45,11 +48,31 @@
               </div>
             </td>
             <td th:text="${prato.categoria.descricao}">Categoria</td>
-            <td
-              class="direita"
-              th:text="'R$ ' + ${#numbers.formatDecimal(prato.preco, 1, 'POINT', 2, 'COMMA')}"
-            >
-              R$ 0,00
+            <td class="direita">
+              <th:block th:if="${promo != null}">
+                <s
+                  class="preco-antigo"
+                  th:text="'R$ ' + ${#numbers.formatDecimal(prato.preco, 1, 'POINT', 2, 'COMMA')}"
+                  >R$ 0,00</s
+                >
+                <strong
+                  class="preco-promocional"
+                  th:text="'R$ ' + ${#numbers.formatDecimal(promo.precoPromocional, 1, 'POINT', 2, 'COMMA')}"
+                  >R$ 0,00</strong
+                >
+                <div>
+                  <span
+                    class="etiqueta promocao"
+                    th:text="'Promoção -' + ${promo.percentual} + '%'"
+                    >Promoção</span
+                  >
+                </div>
+              </th:block>
+              <th:block
+                th:unless="${promo != null}"
+                th:text="'R$ ' + ${#numbers.formatDecimal(prato.preco, 1, 'POINT', 2, 'COMMA')}"
+                >R$ 0,00</th:block
+              >
             </td>
             <td>
               <span th:if="${prato.disponivel}" class="etiqueta disponivel"
@@ -76,7 +99,6 @@
                 >
                   <button type="submit" class="botao perigo">Excluir</button>
                 </form>
-
               </div>
             </td>
           </tr>
