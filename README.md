@@ -1,11 +1,12 @@
-<p align="center">
-  <img src="docs/imagens/uda/logo-sabor-e-cia.png" alt="Logotipo da Sabor & Cia Restaurantes" width="360">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/uda/logo-sabor-e-cia-escuro.png">
+  <img src="docs/imagens/uda/logo-sabor-e-cia.png" alt="Logotipo da Sabor & Cia Restaurantes" width="320">
+</picture>
 
-# Sabor & Cia – Cardápio Digital
+# Cardápio Digital
 
-> Projeto de apoio da **UDA – Arquitetura de Software para sistemas monolíticos organizados em camadas utilizando o padrão MVC**
-> Engenharia de Software · 3º período (TI3) · PUC Minas
+> Projeto de apoio da **UDA – Arquitetura de Software para sistemas monolíticos organizados em camadas utilizando o padrão MVC**  
+> Engenharia de Software · PUC Minas
 
 ![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)
 ![Spring Boot 4.2.0](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
