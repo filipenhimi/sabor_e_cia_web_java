@@ -18,7 +18,6 @@ import br.com.saborecia.cardapio.model.Prato;
 import br.com.saborecia.cardapio.service.PratoService;
 import br.com.saborecia.cardapio.service.RegraNegocioException;
 import jakarta.validation.Valid;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * CONTROLLER - Recebe as requisições do navegador, aciona a camada de
@@ -33,13 +32,8 @@ public class PratoController {
 
     private final PratoService service;
 
-    // >>> INÍCIO: CÓDIGO DO DESENVOLVEDOR NOVO
-    private final JdbcTemplate jdbcTemplate;
-    // <<< FIM
-
-    public PratoController(PratoService service, JdbcTemplate jdbcTemplate) {
+    public PratoController(PratoService service) {
         this.service = service;
-        this.jdbcTemplate = jdbcTemplate;
     }
 
     // READ - lista todos os pratos
@@ -105,25 +99,6 @@ public class PratoController {
         redirect.addFlashAttribute("mensagem", "Prato excluído com sucesso.");
         return "redirect:/pratos";
     }
-
-    // >>> INÍCIO: CÓDIGO DO DESENVOLVEDOR NOVO
-    // Aplica um "desconto" direto pelo Controller, sem passar pelo Service nem pelo
-    // Repository
-    @PostMapping("/{id}/desconto")
-    public String aplicarDesconto(@PathVariable Long id, @RequestParam int percentual,
-            RedirectAttributes redirect) {
-        BigDecimal preco = jdbcTemplate.queryForObject(
-                "SELECT preco FROM pratos WHERE id = " + id, BigDecimal.class);
-
-        BigDecimal novoPreco = preco.subtract(
-                preco.multiply(BigDecimal.valueOf(percentual)).divide(BigDecimal.valueOf(100)));
-
-        jdbcTemplate.update("UPDATE pratos SET preco = " + novoPreco + " WHERE id = " + id);
-
-        redirect.addFlashAttribute("mensagem", "Desconto de " + percentual + "% aplicado.");
-        return "redirect:/pratos";
-    }
-    // <<< FIM
 
     private String exibirFormulario(Model model) {
         model.addAttribute("categorias", Categoria.values());
