@@ -1,7 +1,11 @@
+<p align="center">
+  <img src="docs/imagens/uda/logo-sabor-e-cia.png" alt="Logotipo da Sabor & Cia Restaurantes" width="360">
+</p>
+
 # Sabor & Cia – Cardápio Digital
 
 > Projeto de apoio da **UDA – Arquitetura de Software para sistemas monolíticos organizados em camadas utilizando o padrão MVC**
-· Engenharia de Software · PUC Minas
+> Engenharia de Software · 3º período (TI3) · PUC Minas
 
 ![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)
 ![Spring Boot 4.2.0](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
@@ -35,6 +39,12 @@ A ideia não é só "fazer funcionar": é **entender por que o código está div
 
 ## 1. A história: a Sabor & Cia
 
+<p align="center">
+  <img src="docs/imagens/uda/fernando.png" alt="Fernando, arquiteto de software da Sabor & Cia" width="420">
+</p>
+
+Quem acompanha essa história é o **Fernando**, arquiteto de software da Sabor & Cia, personagem que aparece nos vídeos da UDA.
+
 A **Sabor & Cia** começou com 3 unidades e uma planilha de cardápio. Hoje tem 12 unidades, meta de 30, e um cardápio que muda toda semana. O sistema que você constrói aqui nasce simples: um cadastro de pratos. Mas, seis meses depois, chegam três pedidos que testam a arquitetura:
 
 | Pedido | Quem pediu | O que exige |
@@ -57,6 +67,34 @@ A arquitetura em camadas que você aprende nesta UDA é o que permite incluir o 
 - Aplicar o padrão **MVC** em uma aplicação web e dizer qual classe é Model, View ou Controller.
 - Registrar uma decisão em um **ADR** (Architecture Decision Record).
 - Perceber como as regras de negócio, quando ficam na camada certa, ficam **testáveis**.
+
+### Os conceitos em figuras
+
+As figuras abaixo aparecem nos vídeos da UDA. Guarde-as como material de consulta.
+
+**As três casas.** A analogia da motivação: construir sem projeto, projetar só para o presente ou projetar para crescer, e o que cada caminho equivale em software.
+
+![As três casas e o equivalente no software](docs/imagens/uda/tres-casas-tres-destinos.png)
+
+*Fonte: Elaborado pelo autor (2026) com auxílio de inteligência artificial (CLAUDE, 2026).*
+
+**Atributos de qualidade.** As características que, além das funcionalidades, determinam se o sistema é bom: desempenho, segurança, disponibilidade e outras.
+
+![Atributos de qualidade](docs/imagens/uda/atributos-de-qualidade.png)
+
+*Fonte: Elaborado pelo autor (2026) com auxílio de inteligência artificial (CLAUDE, 2026).*
+
+**Estilos arquiteturais.** Os estilos monolíticos e distribuídos. Esta UDA trabalha com um monolito organizado em camadas.
+
+![Estilos arquiteturais monolíticos e distribuídos](docs/imagens/uda/estilos-arquiteturais.png)
+
+*Fonte: Elaborado pelo autor (2026) com auxílio de inteligência artificial (CLAUDE, 2026).*
+
+**As responsabilidades do arquiteto de software.**
+
+![As seis responsabilidades do arquiteto de software](docs/imagens/uda/responsabilidades-do-arquiteto.png)
+
+*Fonte: Elaborado pelo autor (2026) com auxílio de inteligência artificial (CLAUDE, 2026).*
 
 ---
 
